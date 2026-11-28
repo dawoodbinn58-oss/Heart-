@@ -1,0 +1,476 @@
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --rose-deep: #240b24;
+  --plum-night: #1d0c28;
+  --pink-glow: #ff5d9e;
+  --rose-soft: #ff9ec7;
+  --lavender-soft: #c89bff;
+  --cream-white: #fff6fa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--cream-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.romantic-scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 118, 178, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(186, 130, 255, 0.38) 0%, transparent 50%),
+    radial-gradient(circle at 52% 84%, rgba(255, 92, 154, 0.34) 0%, transparent 52%),
+    linear-gradient(135deg, #52173f 0%, #70265f 38%, #633179 70%, #3d1c5a 100%);
+}
+
+/* Soft animated gradient auroras */
+.aurora-layer {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(72px);
+  opacity: 0.72;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.aurora-orb--pink {
+  width: min(56vw, 560px);
+  height: min(56vw, 560px);
+  top: 8%;
+  left: 10%;
+  background: radial-gradient(circle, rgba(255, 105, 175, 0.58), rgba(255, 105, 175, 0));
+  animation: driftOne 16s ease-in-out infinite alternate;
+}
+
+.aurora-orb--purple {
+  width: min(60vw, 620px);
+  height: min(60vw, 620px);
+  bottom: 4%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(190, 128, 255, 0.54), rgba(164, 98, 255, 0));
+  animation: driftTwo 19s ease-in-out infinite alternate;
+}
+
+.aurora-orb--blush {
+  width: min(44vw, 440px);
+  height: min(44vw, 440px);
+  top: 42%;
+  left: 44%;
+  background: radial-gradient(circle, rgba(255, 174, 212, 0.36), rgba(255, 174, 212, 0));
+  animation: driftThree 14s ease-in-out infinite alternate;
+}
+
+@keyframes driftOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes driftTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-9%, -7%, 0) scale(1.1);
+  }
+}
+
+@keyframes driftThree {
+  0% {
+    transform: translate3d(-10%, 4%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+}
+
+/* Main centered glassmorphic invitation card */
+.invitation-card {
+  position: relative;
+  z-index: 10;
+  width: min(92vw, 560px);
+  padding: clamp(36px, 6vw, 60px) clamp(24px, 5vw, 52px);
+  border-radius: 32px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 224, 242, 0.08) 55%,
+    rgba(218, 178, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 226, 244, 0.28);
+  box-shadow:
+    0 24px 80px rgba(24, 4, 34, 0.45),
+    0 0 60px rgba(255, 108, 178, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.invitation-halo {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 155, 208, 0.35),
+    rgba(205, 152, 255, 0.12),
+    rgba(255, 118, 178, 0.35)
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  padding: 1px;
+}
+
+.emblem-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 110, 176, 0.32), rgba(204, 138, 255, 0.14));
+  border: 1px solid rgba(255, 212, 234, 0.35);
+  box-shadow: 0 0 32px rgba(255, 102, 174, 0.42);
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: rgba(255, 223, 239, 0.84);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.7rem, 8vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #fff7fb;
+  text-shadow:
+    0 2px 24px rgba(255, 118, 182, 0.5),
+    0 0 48px rgba(214, 148, 255, 0.35);
+  margin-bottom: clamp(28px, 5vw, 42px);
+}
+
+.headline-heart {
+  display: inline-block;
+  margin-left: 0.13em;
+  font-family: var(--font-ui);
+  font-size: 0.48em;
+  vertical-align: 0.2em;
+  filter: drop-shadow(0 0 12px rgba(255, 125, 179, 0.8));
+}
+
+.headline-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.invitation-note {
+  margin-top: -26px;
+  margin-bottom: 34px;
+  color: rgba(255, 235, 246, 0.78);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3vw, 1.32rem);
+  font-style: italic;
+  letter-spacing: 0.015em;
+}
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 22px);
+  flex-wrap: wrap;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 148px;
+  padding: 15px 32px;
+  border-radius: 9999px;
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 226, 244, 0.65);
+}
+
+/* YES Button */
+.btn--yes {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff4f93 0%, #ff73ad 48%, #d76bff 100%);
+  box-shadow:
+    0 10px 30px rgba(255, 79, 147, 0.48),
+    0 0 36px rgba(255, 115, 173, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn--yes:hover {
+  box-shadow:
+    0 14px 40px rgba(255, 79, 147, 0.66),
+    0 0 56px rgba(255, 130, 188, 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.btn--yes::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transform: rotate(22deg);
+  animation: shimmerSweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  0%,
+  55% {
+    left: -65%;
+  }
+  100% {
+    left: 135%;
+  }
+}
+
+/* NO Button */
+.no-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.btn--no {
+  color: #fceaf5;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 212, 238, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 8px 24px rgba(24, 6, 36, 0.3),
+    0 0 22px rgba(200, 155, 255, 0.16);
+}
+
+.btn--no:hover {
+  border-color: rgba(255, 212, 238, 0.55);
+  box-shadow:
+    0 10px 28px rgba(24, 6, 36, 0.36),
+    0 0 32px rgba(200, 155, 255, 0.32);
+}
+
+.tiny-note {
+  margin-top: 24px;
+  color: rgba(255, 224, 240, 0.62);
+  font-size: 0.74rem;
+  letter-spacing: 0.025em;
+}
+
+/* Celebration full-screen view */
+.celebration-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 118, 178, 0.28) 0%,
+    rgba(182, 108, 255, 0.18) 45%,
+    rgba(38, 10, 44, 0.45) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 34;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 15px;
+  opacity: 0;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.24);
+}
+
+.confetti-piece--petal {
+  border-radius: 2px 8px 2px 8px;
+}
+
+.confetti-piece--circle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.celebration-heart-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(92px, 16vw, 124px);
+  height: clamp(92px, 16vw, 124px);
+  margin-bottom: 26px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 108, 174, 0.48) 0%,
+    rgba(210, 134, 255, 0.24) 70%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 55px rgba(255, 92, 164, 0.65),
+    0 0 110px rgba(208, 132, 255, 0.45);
+}
+
+.celebration-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 7.2vw, 4.6rem);
+  line-height: 1.12;
+  max-width: min(92vw, 760px);
+  color: #fff8fc;
+  text-shadow:
+    0 4px 28px rgba(255, 96, 170, 0.65),
+    0 0 60px rgba(212, 144, 255, 0.48);
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .romantic-scene {
+    padding: 16px;
+  }
+
+  .invitation-card {
+    border-radius: 26px;
+    padding: 34px 20px 30px;
+  }
+
+  .emblem-wrap {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .headline {
+    margin-bottom: 30px;
+  }
+
+  .invitation-note {
+    margin-top: -20px;
+    margin-bottom: 28px;
+  }
+
+  .btn {
+    min-width: 124px;
+    padding: 13px 22px;
+    font-size: 0.98rem;
+  }
+
+  .tiny-note {
+    margin-top: 20px;
+  }
+}
+
+@media (max-height: 620px) {
+  .invitation-card {
+    padding-top: 24px;
+    padding-bottom: 22px;
+  }
+
+  .emblem-wrap {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .headline {
+    margin-bottom: 24px;
+  }
+
+  .invitation-note {
+    margin-bottom: 22px;
+  }
+
+  .tiny-note {
+    margin-top: 16px;
+  }
+}
